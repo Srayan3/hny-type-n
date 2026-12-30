@@ -33,7 +33,7 @@ export default function App() {
         </main>
       ) : (
         <main className="main">
-          <p className="lead">Two letters. One for now, one for later.</p>
+          <p className="lead">One for now, one for later.</p>
           <section>
             <h2>2027</h2>
             <p className="sub">Something for the new year.</p>
