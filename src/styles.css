@@ -104,3 +104,11 @@ dialog{border:0;background:transparent;padding:6px 6px 30px}
 @keyframes breathe{50%{box-shadow:0 0 38px #87A96Bbb,inset 0 0 14px #87A96B33}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.magic,.burst{display:none}}
 html{overflow-x:hidden}
+.cursor-dot,.cursor-ring{display:none;position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:10}
+@media (pointer:fine){
+  *{cursor:none!important}
+  input{cursor:text!important}
+  .cursor-dot,.cursor-ring{display:block}
+  .cursor-dot{width:10px;height:10px;margin:-5px;background:#87A96B;box-shadow:0 0 10px #87A96B}
+  .cursor-ring{width:40px;height:40px;margin:-20px;background:#87A96B33;border:1px solid #87A96B99}
+}

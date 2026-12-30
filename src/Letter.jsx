@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { decryptLetter } from './crypto.js'
-
+import Cursor from './Cursor.jsx'
+	
 // Password gate, then the unfolded paper. Plaintext lives only in this component's state.
 export default function Letter({ id, onClose }) {
   const ref = useRef(null)
@@ -24,6 +25,7 @@ export default function Letter({ id, onClose }) {
 
   return (
     <dialog ref={ref} onClose={onClose} aria-label={`Letter for ${id}`}>
+	<Cursor />
       <button className="close" onClick={() => ref.current.close()}>Close</button>
       {text === null ? (
         <form className="gate" onSubmit={open}>
