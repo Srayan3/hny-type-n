@@ -1,0 +1,67 @@
+:root{--night:#080d1f;--ivory:#f3ead8;--gold:#d4b678;--ink:#2a2638;--moon:#a9cbe0;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--ivory);font:16px/1.6 Karla,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2,.lead,.aside,.paper{font-family:'Cormorant Garamond',Georgia,serif}
+h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.1;font-weight:500}
+h2{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:600}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--moon);outline-offset:4px}
+.sky{position:fixed;inset:-20px;pointer-events:none;translate:var(--px,0) var(--py,0);transition:translate .6s}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--ivory);animation:twinkle 5s infinite}
+.sky i.fly{width:4px;height:4px;background:var(--gold);box-shadow:0 0 12px 3px #d4b67899;animation:fly 11s ease-in-out infinite}
+main{position:relative;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+.intro{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;animation:appear 1.2s}
+.intro.opening{animation:leave .5s 1s forwards}
+.btn{border:1px solid var(--gold);color:var(--gold);padding:13px 28px;border-radius:40px;transition:.3s}
+.btn:hover{background:var(--gold);color:var(--night)}
+.env{display:block;position:relative;width:min(280px,75vw);aspect-ratio:3/2;background:#e9ddc2;border-radius:6px;box-shadow:0 24px 50px #0009;perspective:700px}
+.env::before{content:'';position:absolute;inset:0;background:#dccda9;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:6px}
+.flap{position:absolute;inset:0 0 40%;background:#f1e7d0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s .25s}
+.seal{position:absolute;left:calc(50% - 23px);top:calc(60% - 23px);width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5dfa6,#a8843f);box-shadow:0 3px 8px #0006,inset 0 0 0 5px #b8955099;transition:.4s}
+.opening .flap,.card:hover .flap{transform:rotateX(165deg)}
+.card:hover .flap{transform:rotateX(35deg)}
+.opening .seal{opacity:0;transform:scale(1.8)}
+.lead{font-style:italic;font-size:1.5rem;margin:8vh 0}
+.main{max-width:760px;margin:auto;animation:appear 1s}
+section{padding:6vh 0 10vh}
+.sub{color:var(--gold);margin-bottom:36px}
+.card{transform:rotate(-2deg);transition:transform .4s;margin-bottom:28px}
+.card:hover{transform:translateY(-8px) rotate(0)}
+.future{border-top:1px solid #a9cbe040;padding-top:10vh}
+.future .sub{color:var(--moon)}
+.jar{position:relative;width:190px;display:flex;flex-direction:column;align-items:center;margin:0 auto 30px}
+.lid{width:120px;height:24px;background:linear-gradient(90deg,#6d5a32,#d4b678,#6d5a32);border-radius:5px;transition:transform 1.2s}
+.glass{width:190px;height:240px;display:grid;place-items:center;border:1px solid #a9cbe080;border-radius:44px 44px 30px 30px;box-shadow:inset 14px 0 24px #a9cbe022,0 0 40px #a9cbe033;animation:pulse 2s infinite}
+.env.small{width:110px;box-shadow:0 0 30px 8px #f5dfa666;rotate:-9deg;animation:float 6s ease-in-out infinite}
+.lock{margin-top:14px;color:var(--moon)}
+.unlocked .glass{box-shadow:0 0 70px 14px #f5dfa677}
+.opening .lid{transform:translateY(-60px) rotate(-18deg)}
+.opening .env.small{animation:rise 1.6s forwards}
+.shake{animation:shake .5s}
+.count{display:flex;justify-content:center;gap:clamp(12px,4vw,36px);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.count b{display:block;font:500 clamp(2rem,9vw,3.4rem)/1.1 'Cormorant Garamond',serif;animation:tick 1s}
+.count span{font-size:.8rem;color:var(--moon)}
+.note{color:var(--gold);min-height:3.2em}
+footer{padding:40px 0;opacity:.8}
+.aside{font-style:italic;font-size:1.35rem;max-width:30ch;margin:0 auto 32px}
+dialog{margin:auto;width:min(640px,94vw);max-height:90dvh;overflow:auto;background:#111a36;color:var(--ivory);border:1px solid #d4b67855;border-radius:12px;padding:16px;text-align:center}
+dialog::backdrop{background:#04060fe0}
+.close{position:sticky;top:0;display:block;margin-left:auto;padding:8px 14px;background:#111a36;z-index:2;border-radius:20px}
+.gate{display:grid;gap:18px;justify-items:center;padding:12px 0 24px}
+input{display:block;margin-top:8px;padding:12px;font-size:16px;width:min(300px,70vw);border-radius:8px;border:1px solid var(--gold);background:var(--night);color:var(--ivory)}
+.paper{text-align:left;color:var(--ink);background:repeating-linear-gradient(#f6eedb 0 33px,#e6dabb 34px);padding:36px clamp(20px,6vw,52px);font-size:1.3rem;line-height:34px;white-space:pre-wrap;overflow-wrap:anywhere;transform-origin:top;animation:unfold 1.1s both;margin-top:8px}
+.paper p{margin-bottom:34px;animation:appear .9s both}
+.burst{position:absolute;left:50%;top:40%;z-index:3;pointer-events:none}
+.burst i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);animation:burst 1.4s ease-out both}
+@keyframes twinkle{50%{opacity:.15}}
+@keyframes fly{50%{translate:30px -50px;opacity:.3}}
+@keyframes appear{from{opacity:0;translate:0 8px}}
+@keyframes leave{to{opacity:0}}
+@keyframes pulse{50%{border-color:#a9cbe0}}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes rise{to{translate:0 -90px;scale:1.5}}
+@keyframes shake{25%{rotate:-4deg}75%{rotate:4deg}}
+@keyframes tick{from{opacity:.4;translate:0 -4px}}
+@keyframes unfold{0%{transform:scaleY(.08)}55%{transform:scaleY(.55)}65%{transform:scaleY(.52)}}
+@keyframes burst{to{transform:rotate(var(--a)) translateX(var(--d));opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.burst{display:none}}
