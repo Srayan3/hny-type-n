@@ -26,21 +26,21 @@ export default function App() {
       <Sprig side="left" /><Sprig side="right" />
       {stage !== 'main' ? (
         <main className={`intro ${stage}`}>
-          <h1>Another year, another chapter.</h1>
-          <p>Some things are worth keeping, even when time moves on.</p>
+          <h1>Happy New Year Nelema</h1>
+          <p>New year, no new Nelema pls, current Nelema goated</p>
           <div className="env" aria-hidden="true"><span className="flap" /><span className="seal" /></div>
-          <button className="btn" onClick={start} disabled={stage === 'opening'}>Open your little surprise</button>
+          <button className="btn" onClick={start} disabled={stage === 'opening'}>Open da box</button>
         </main>
       ) : (
         <main className="main">
           <p className="lead">Two letters. One for now, one for later.</p>
           <section>
-            <h2>Chapter 2027</h2>
-            <p className="sub">A little something for the year ahead.</p>
+            <h2>2027</h2>
+            <p className="sub">Something for the new year.</p>
             <button className="card" onClick={() => setLetter('2027')} aria-label="Open the 2027 letter">
               <span className="env"><span className="flap" /><span className="seal" /></span>
             </button>
-            <p>Ready whenever you are.</p>
+            <p>Open it fr fr.</p>
           </section>
           <Capsule onOpen={() => setLetter('2030')} />
           <footer>

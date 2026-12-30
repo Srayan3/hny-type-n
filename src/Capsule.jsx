@@ -14,7 +14,7 @@ export default function Capsule({ onOpen }) {
   return (
     <section className={`future ${t.done ? 'unlocked' : ''} ${opening ? 'opening' : ''}`}>
       <h2>To the future, 2030.</h2>
-      <p className="sub">Some words are meant to wait.</p>
+      <p className="sub">Some stuffs are meant to wait.</p>
       <button key={nudge} className={`jar ${nudge ? 'shake' : ''}`} onClick={tap} aria-label={t.done ? 'Open the 2030 capsule' : '2030 capsule, locked'}>
         <span className="halo" /><span className="lid" /><span className="glass"><span className="env small" /></span>
         <span className="lock">{t.done ? 'Unlocked' : 'Sealed'}</span>
