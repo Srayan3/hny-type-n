@@ -41,6 +41,7 @@ section{padding:6vh 0 10vh}
 .count{display:flex;justify-content:center;gap:clamp(12px,4vw,36px);margin-bottom:18px;font-variant-numeric:tabular-nums}
 .count b{display:block;font:500 clamp(2rem,9vw,3.4rem)/1.1 'Cormorant Garamond',serif;animation:tick 1s}
 .count span{font-size:.8rem;color:var(--moon)}
+.count svg{overflow:visible}
 .note{color:var(--gold);min-height:3.2em}
 footer{padding:40px 0;opacity:.8}
 .aside{font-style:italic;font-size:1.35rem;max-width:30ch;margin:0 auto 32px}
