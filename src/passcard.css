@@ -15,7 +15,6 @@ section.future{padding-bottom:5vh}
 .unlock.opened .gate.pass{animation:foldaway .8s ease-in forwards;pointer-events:none}
 /* .sheet{position:absolute;inset:40px 14px 8px;border-radius:4px;background:repeating-linear-gradient(transparent 0 29px,#87A96B66 0 30px),#F4EBDD;box-shadow:0 0 60px #87A96Baa;transform-origin:top;animation:sheet 1.5s .4s both} */
 @keyframes foldaway{40%{transform:scale(1.04)}to{transform:rotateX(-90deg);opacity:0}}
-@keyframes sheet{0%{transform:scaleY(0);opacity:0}30%{opacity:1}55%{transform:scaleY(1)}75%{transform:scaleY(1);opacity:1}100%{transform:scale(1.08);opacity:0}}
 .intro>h1{animation:appear 1s both,shimmer 7s linear infinite}
 .intro>p{animation:appear 1s .5s both}
 .intro>.env{animation:appear 1s 1s both}

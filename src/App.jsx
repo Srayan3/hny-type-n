@@ -33,7 +33,7 @@ export default function App() {
               <h1>{greeting.split('\n')[0]}</h1>
               <p>{greeting.split('\n').slice(1).join(' ')}</p>
               <div className="env" aria-hidden="true"><span className="flap" /><span className="seal" /></div>
-              <button className="btn" onClick={start} disabled={stage === 'opening'}>Open your little surprise</button>
+              <button className="btn" onClick={start} disabled={stage === 'opening'}>Open da box</button>
             </>
           )}
         </main>
@@ -48,13 +48,13 @@ export default function App() {
             <button className="card" onClick={() => setLetter('2027')} aria-label="Open the 2027 letter">
               <span className="env"><span className="flap" /><span className="seal" /></span>
             </button>
-            <p>Open it fr fr.</p>
+            <p>Click to open fr fr</p>
           </section>
           <Capsule onOpen={() => setLetter('2030')} />
           <footer>
             <p className="aside">{config.aside}</p>
             <p>Made to be opened across time.</p>
-            <small>Capsule sealed {config.created}</small>
+            <small>Capsule sealed on {config.created}</small>
           </footer>
         </main>
       )}
