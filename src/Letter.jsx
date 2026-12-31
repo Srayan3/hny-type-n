@@ -40,7 +40,7 @@ export default function Letter({ id, onClose }) {
         <>
           <div className="burst" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ '--a': `${i * 20}deg`, '--d': `${90 + (i % 3) * 45}px` }} />)}</div>
           <article className={`paper y${id}`}>
-            <header>{id === '2027' ? 'For the year ahead' : 'Sealed in 2026, opened in the future'}</header>
+            <header>{id === '2027' ? 'For the year ahead' : 'To, 21 year Old Nelema.\nFrom, 17 year old Srayan'}</header>
             {text.split(/\n\s*\n/).map((p, i) => <p key={i} style={{ animationDelay: `${0.8 + Math.min(i, 8) * 0.45}s` }}>{p}</p>)}
             <span className="wax" aria-hidden="true">{id.slice(2)}</span>
           </article>
