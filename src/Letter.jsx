@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { decryptLetter } from './crypto.js'
 import Cursor from './Cursor.jsx'
+import PassCard from './PassCard.jsx'
 	
 // Password gate, then the unfolded paper. Plaintext lives only in this component's state.
 export default function Letter({ id, onClose }) {
@@ -28,14 +29,7 @@ export default function Letter({ id, onClose }) {
 	<Cursor />
       <button className="close" onClick={() => ref.current.close()}>Close</button>
       {text === null ? (
-        <form className="gate" onSubmit={open}>
-          <h2>This one has your name on it.</h2>
-          <label>Password for {id}
-            <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="off" autoCapitalize="none" required />
-          </label>
-          <button className="btn" disabled={busy}>{busy ? 'Opening…' : 'Break the seal'}</button>
-          <p role="alert">{error}</p>
-        </form>
+        <PassCard title="This one has your name on it." hint={`The seal on your ${id} letter is waiting.`} action="Break the seal" pw={pw} setPw={setPw} onSubmit={open} busy={busy} error={error} />
       ) : (
         <>
           <div className="burst" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ '--a': `${i * 20}deg`, '--d': `${90 + (i % 3) * 45}px` }} />)}</div>
