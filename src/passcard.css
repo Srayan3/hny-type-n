@@ -1,11 +1,11 @@
-.gate.pass{position:relative;width:min(380px,100%);margin:40px auto 8px;padding:54px 24px 14px;display:grid;gap:16px;justify-items:center;text-align:center;border-radius:20px;border:1px solid #7FA3C499;background:linear-gradient(165deg,#1A2740,#101827 60%);box-shadow:0 30px 60px #000a,0 0 55px #7FA3C440;animation:appear .9s both}
+.gate.pass{position:relative;width:min(380px,100%);margin:40px auto 8px;padding:54px 24px 14px;display:grid;gap:16px;justify-items:center;text-align:center;border-radius:20px;border:1px solid #87A96B99;background:linear-gradient(165deg,#1c2b2c,#101827 60%);box-shadow:0 30px 60px #000a,0 0 55px #87A96B40;animation:appear .9s both}
 .gate.pass::before{content:'';position:absolute;inset:9px;border:1px solid #D6BB8355;border-radius:13px;pointer-events:none}
-.pass-seal{position:absolute;top:-34px;left:calc(50% - 34px);width:68px;height:68px;display:grid;place-items:center;border-radius:47% 53% 45% 55%;background:radial-gradient(circle at 35% 30%,#BCD3E8,#7FA3C4 45%,#3F5C7A);box-shadow:0 6px 14px #0008,inset 0 0 0 6px #5F83A6,0 0 28px #7FA3C499}
+.pass-seal{position:absolute;top:-34px;left:calc(50% - 34px);width:68px;height:68px;display:grid;place-items:center;border-radius:47% 53% 45% 55%;background:radial-gradient(circle at 35% 30%,#b9d69d,#87A96B 45%,#4f6b41);box-shadow:0 6px 14px #0008,inset 0 0 0 6px #6d8c55,0 0 28px #87A96B99}
 .pass-seal svg{width:30px;fill:none;stroke:#F4EBDD;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .pass h2{font-size:1.9rem;line-height:1.15}
 .pass-hint{opacity:.8;font-size:.95rem}
-.pass input{width:100%;max-width:280px;margin:0;text-align:center;border-radius:30px;border-color:#7FA3C4;background:#0b1220}
-.pass input:focus{box-shadow:0 0 18px #7FA3C499}
+.pass input{width:100%;max-width:280px;margin:0;text-align:center;border-radius:30px;border-color:#87A96B;background:#0b1220}
+.pass input:focus{box-shadow:0 0 18px #87A96B99}
 .pass-error{color:#D6BB83;min-height:1.6em;font-size:.9rem}
 section.future{padding-bottom:5vh}
 .main footer{padding-top:16px}
@@ -13,7 +13,7 @@ section.future{padding-bottom:5vh}
 /* Greeting unlock: the card folds away, a page unfolds, the greeting arrives */
 .unlock{position:relative;width:min(380px,100%);perspective:900px}
 .unlock.opened .gate.pass{animation:foldaway .8s ease-in forwards;pointer-events:none}
-/* .sheet{position:absolute;inset:40px 14px 8px;border-radius:4px;background:repeating-linear-gradient(transparent 0 29px,#7FA3C466 0 30px),#F4EBDD;box-shadow:0 0 60px #7FA3C4aa;transform-origin:top;animation:sheet 1.5s .4s both} */
+/* .sheet{position:absolute;inset:40px 14px 8px;border-radius:4px;background:repeating-linear-gradient(transparent 0 29px,#87A96B66 0 30px),#F4EBDD;box-shadow:0 0 60px #87A96Baa;transform-origin:top;animation:sheet 1.5s .4s both} */
 @keyframes foldaway{40%{transform:scale(1.04)}to{transform:rotateX(-90deg);opacity:0}}
 .intro>h1{animation:appear 1s both,shimmer 7s linear infinite}
 .intro>p{animation:appear 1s .5s both}

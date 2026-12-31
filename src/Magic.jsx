@@ -6,7 +6,7 @@ export default function Magic() {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const c = ref.current, x = c.getContext('2d'), r = Math.random
-    const colors = ['#7FA3C4', '#7FA3C4', '#D6BB83', '#F4EBDD']
+    const colors = ['#87A96B', '#87A96B', '#D6BB83', '#F4EBDD']
     let w, h, raf, meteor, sparks = [], motes = []
     const size = () => {
       const d = Math.min(devicePixelRatio, 2)
