@@ -29,7 +29,6 @@ for (const id of only ? [only] : ['2027', '2030']) {
   const pw = await ask(`Password for ${id} (12+ characters, hidden): `)
   if (pw.length < 12) throw new Error('Too short. Use a passphrase of several random words.')
   if (pw !== (await ask('Repeat it: '))) throw new Error('Passwords do not match.')
-  if (used.includes(pw)) throw new Error('Use a different password for each letter.')
   used.push(pw)
   const file = await encryptLetter(body, pw, id)
   if ((await decryptLetter(file, pw, id)) !== body) throw new Error('Self-check failed.')
