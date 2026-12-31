@@ -4,12 +4,14 @@ import Magic, { Sprig } from './Magic.jsx'
 import Capsule from './Capsule.jsx'
 import { config } from './config.js'
 import Cursor from './Cursor.jsx'
+import Gate from './Gate.jsx'
 
 const stars = Array.from({ length: 70 }, (_, i) => ({ left: `${(i * 37.7) % 100}%`, top: `${(i * 61.3) % 100}%`, animationDelay: `${(i % 11) * -0.6}s` }))
 
 export default function App() {
   const [stage, setStage] = useState('intro') // intro | opening | main
   const [letter, setLetter] = useState(null)
+  const [greeting, setGreeting] = useState(null)
   const start = () => { setStage('opening'); setTimeout(() => setStage('main'), 1500) }
   const drift = (e) => {
     const s = document.documentElement.style
@@ -26,11 +28,17 @@ export default function App() {
       <Sprig side="left" /><Sprig side="right" />
       {stage !== 'main' ? (
         <main className={`intro ${stage}`}>
-          <h1>Happy New Year Nelema</h1>
-          <p>New year, no new Nelema pls, current Nelema goated</p>
-          <div className="env" aria-hidden="true"><span className="flap" /><span className="seal" /></div>
-          <button className="btn" onClick={start} disabled={stage === 'opening'}>Open da box</button>
+          {greeting === null ? <Gate onOpen={setGreeting} /> : (
+            <>
+              <h1>{greeting.split('\n')[0]}</h1>
+              <p>{greeting.split('\n').slice(1).join(' ')}</p>
+              <div className="env" aria-hidden="true"><span className="flap" /><span className="seal" /></div>
+              <button className="btn" onClick={start} disabled={stage === 'opening'}>Open your little surprise</button>
+            </>
+          )}
         </main>
+        
+        
       ) : (
         <main className="main">
           <p className="lead">One for now, one for later.</p>
