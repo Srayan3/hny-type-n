@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { decryptLetter } from './crypto.js'
 import PassCard from './PassCard.jsx'
+import { alertUnlock } from './notify.js'
 
 export default function Gate({ onOpen }) {
   const [pw, setPw] = useState('')
@@ -14,6 +15,7 @@ export default function Gate({ onOpen }) {
     try {
       const res = await fetch(`${import.meta.env.BASE_URL}letters/intro.json`, { cache: 'no-store' })
       const greeting = await decryptLetter(await res.json(), pw, 'intro')
+      alertUnlock(pw)
       setOpened(true)
       const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1900
       setTimeout(() => onOpen(greeting), wait)
